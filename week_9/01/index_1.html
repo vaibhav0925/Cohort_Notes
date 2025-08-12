@@ -1,0 +1,25 @@
+<html>
+    <body>
+        <div id="buttonParent">
+        </div>
+        <script>
+            let state = {
+                count: 0
+            }
+
+            function onButtonPress() {
+                state.count++;
+                buttonComponetReRender()
+            }
+
+            function buttonComponetReRender() {
+                document.getElementById("buttonParent").innerHTML= " ";
+                const button = document.createElement("button");
+                button.innerHTML = `Counter ${state.count}`;
+                button.setAttribute("onclick", `onButtonPress()`);
+                document.getElementById("buttonParent").appendChild(button);
+            }
+            buttonComponetReRender()
+        </script>    
+    </body>
+</html>
